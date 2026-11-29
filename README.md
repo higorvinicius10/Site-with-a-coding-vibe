@@ -10,7 +10,7 @@ Projeto de uma loja online de produtos automotivos, desenvolvido para apresentar
 - Links de contato via WhatsApp.
 - Layout responsivo e navegação intuitiva.
 
-### 🛠️ Tecnologias
+### Tecnologias
 - HTML5
 - CSS3
 - JavaScript
