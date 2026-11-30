@@ -171,7 +171,13 @@ textarea{min-height:130px;resize:vertical}
 .info dd{margin:.15rem 0 0;color:var(--mut)}
 .mapa{display:block;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:1.4rem;background:
   linear-gradient(rgba(10,10,10,.55),rgba(10,10,10,.85)),repeating-linear-gradient(45deg,#1a1a1a 0 14px,#131313 14px 28px)}
-.mapa strong{display:block;font-family:var(--disp);font-size:1.4rem}
+.mapa{display:flex;align-items:center;gap:1rem;transition:border-color .25s,transform .25s}
+.mapa:hover{border-color:var(--ice);transform:translateY(-2px)}
+.mapa .gm{flex:none;width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center}
+.mapa .gm svg{width:26px;height:26px}
+.mapa .txt{flex:1}
+.mapa strong{display:block;font-family:var(--disp);font-size:1.4rem;line-height:1.1}
+.mapa .seta{flex:none;width:22px;height:22px;stroke:var(--ice);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ok{color:var(--ice);font-weight:600;min-height:1.5em}
 
 .status{display:inline-block;font-weight:700;font-size:.85rem;padding:.2rem .8rem;border-radius:999px;margin:.3rem 0 .6rem;background:#2a2a2a;color:var(--ink)}
@@ -195,6 +201,9 @@ footer a:hover{color:var(--ice)}
 .zap{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .2s}
 .zap:hover{transform:scale(1.08)}
 .zap svg{width:32px;height:32px;fill:#fff}
+.insta{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:60;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .2s}
+.insta:hover{transform:scale(1.08)}
+.insta svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ===== Animação ao rolar (só a entrada dos blocos principais) ===== */
 .rev{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
@@ -215,8 +224,8 @@ footer a:hover{color:var(--ice)}
         <li><a href="#produtos">Produtos</a></li>
         <li><a href="#depoimentos">Clientes</a></li>
         <li><a href="#galeria">Destaques</a></li>
-        <li><a href="#perguntas">Dúvidas</a></li>
         <li><a href="#contato">Contato</a></li>
+        <li><a href="#perguntas">Dúvidas</a></li>
       </ul>
     </nav>
   </div>
@@ -315,20 +324,6 @@ footer a:hover{color:var(--ice)}
     <p class="nota-gal mut">Estoque e valores mudam sempre. Veja novidades no <a href="https://www.instagram.com/autostudio_oficial" target="_blank" rel="noopener" style="color:var(--ice)">Instagram @autostudio_oficial</a>.</p></div>
 </section>
 
-<!-- PERGUNTAS -->
-<section class="light" id="perguntas">
-  <div class="wrap">
-    <h2 class="rev">Perguntas frequentes</h2>
-    <div class="faq">
-      <details><summary>Vocês entregam em Caruaru?</summary><p>Sim. Além de comprar e retirar na loja, você pode receber seus produtos por entrega. Chame no WhatsApp para combinar prazo e valor.</p></details>
-      <details><summary>Não sei qual produto escolher. Vocês ajudam?</summary><p>Ajudamos, sim. Conte o que você quer resolver (riscos, manchas, brilho, proteção) e nossa equipe indica o produto certo e como aplicar.</p></details>
-      <details><summary>Posso retirar o pedido na loja?</summary><p>Pode. Faça o pedido pelo WhatsApp e retire na R. Riachuelo, 192, no bairro Maurício de Nassau.</p></details>
-      <details><summary>Os produtos servem para iniciantes?</summary><p>Servem. Temos linhas para quem está começando e também opções para profissionais da estética automotiva.</p></details>
-      <details><summary>Como sei os preços?</summary><p>Os valores mudam conforme a marca e a embalagem. Envie uma mensagem no WhatsApp e respondemos com preço e disponibilidade.</p></details>
-    </div>
-  </div>
-</section>
-
 <div class="faixa" aria-hidden="true"></div>
 <!-- CONTATO -->
 <section id="contato">
@@ -350,8 +345,22 @@ footer a:hover{color:var(--ice)}
           <dt>WhatsApp e telefone</dt><dd><a href="https://wa.me/5581992869376" target="_blank" rel="noopener">(81) 99286-9376</a></dd>
           <dt>Instagram</dt><dd><a href="https://www.instagram.com/autostudio_oficial" target="_blank" rel="noopener">@autostudio_oficial</a></dd>
         </dl>
-        <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=R.+Riachuelo,+192+-+Maur%C3%ADcio+de+Nassau,+Caruaru+-+PE" target="_blank" rel="noopener"><strong>Ver rota no Google Maps</strong><span class="mut">Toque para abrir o mapa e traçar o caminho até a loja.</span></a>
+        <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=R.+Riachuelo,+192+-+Maur%C3%ADcio+de+Nassau,+Caruaru+-+PE" target="_blank" rel="noopener"><span class="gm"><svg viewBox="0 0 24 24" role="img" aria-label="Logo do Google Maps"><defs><clipPath id="pin"><path d="M12 1.5C7.3 1.5 3.6 5.2 3.6 9.9c0 6 7 11.9 7.9 12.7a.8.8 0 0 0 1 0c.9-.8 7.9-6.700 7.9-12.700 0-4.700-3.700-8.400-8.400-8.400z"/></clipPath></defs><g clip-path="url(#pin)"><path fill="#4285f4" d="M0 0h12v9.900L6 13H0z"/><path fill="#ea4335" d="M12 0h12v9.900H12z"/><path fill="#fbbc04" d="M12 9.900h12V24h-9l-1.500-8z"/><path fill="#34a853" d="M0 13h6l6-3.100 1.500 6.100L15 24H0z"/></g><circle cx="12" cy="9.900" r="3.300" fill="#fff"/></svg></span><span class="txt"><strong>Ver rota no Google Maps</strong><span class="mut">Toque para abrir o mapa e traçar o caminho até a loja.</span></span><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERGUNTAS -->
+<section class="light" id="perguntas">
+  <div class="wrap">
+    <h2 class="rev">Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Vocês entregam em Caruaru?</summary><p>Sim. Além de comprar e retirar na loja, você pode receber seus produtos por entrega. Chame no WhatsApp para combinar prazo e valor.</p></details>
+      <details><summary>Não sei qual produto escolher. Vocês ajudam?</summary><p>Ajudamos, sim. Conte o que você quer resolver (riscos, manchas, brilho, proteção) e nossa equipe indica o produto certo e como aplicar.</p></details>
+      <details><summary>Posso retirar o pedido na loja?</summary><p>Pode. Faça o pedido pelo WhatsApp e retire na R. Riachuelo, 192, no bairro Maurício de Nassau.</p></details>
+      <details><summary>Os produtos servem para iniciantes?</summary><p>Servem. Temos linhas para quem está começando e também opções para profissionais da estética automotiva.</p></details>
+      <details><summary>Como sei os preços?</summary><p>Os valores mudam conforme a marca e a embalagem. Envie uma mensagem no WhatsApp e respondemos com preço e disponibilidade.</p></details>
     </div>
   </div>
 </section>
@@ -361,12 +370,17 @@ footer a:hover{color:var(--ice)}
   <div class="wrap">
     <div class="foot">
       <div><a class="logo" href="#inicio">Auto<b>Studio</b></a><p class="mut" style="margin-top:.8rem;max-width:34ch">Produtos para estética automotiva em Caruaru, com atendimento que resolve.</p></div>
-      <div><strong>Links rápidos</strong><ul><li><a href="#sobre">Sobre</a></li><li><a href="#produtos">Produtos</a></li><li><a href="#perguntas">Dúvidas</a></li><li><a href="#contato">Contato</a></li></ul></div>
+      <div><strong>Links rápidos</strong><ul><li><a href="#sobre">Sobre</a></li><li><a href="#produtos">Produtos</a></li><li><a href="#contato">Contato</a></li><li><a href="#perguntas">Dúvidas</a></li></ul></div>
       <div><strong>Siga a gente</strong><ul><li><a href="https://www.instagram.com/autostudio_oficial" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.me/5581992869376" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
     </div>
     <div class="copy">© <span id="ano">2026</span> AutoStudio Produtos Automotivos. Todos os direitos reservados.</div>
   </div>
 </footer>
+
+<!-- Botão flutuante do Instagram -->
+<a class="insta" href="https://www.instagram.com/autostudio_oficial" target="_blank" rel="noopener" aria-label="Abrir o Instagram da AutoStudio">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="#fff"/></svg>
+</a>
 
 <!-- Botão flutuante do WhatsApp -->
 <a class="zap" href="https://wa.me/5581992869376?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20AutoStudio." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
@@ -412,3 +426,4 @@ document.getElementById('ano').textContent=new Date().getFullYear();
 </script>
 </body>
 </html>
+
